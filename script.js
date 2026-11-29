@@ -22,3 +22,28 @@ const testimonials = [
 const imgEl = document.querySelector("img");
 const textEl = document.querySelector(".text");
 const usernameEl = document.querySelector(".username");
+
+let idx = 0;
+
+// function updateTestimonial(){
+//     for(i=0 ;i<testimonials.length ;i++){
+        
+//     }
+// }
+
+updateTestimonial();
+
+function updateTestimonial() {
+  const { name, photoUrl, text } = testimonials[idx];
+  imgEl.src = photoUrl;
+  textEl.innerText = text;
+  usernameEl.innerText = name;
+  idx++;
+  if (idx === testimonials.length) {
+    idx = 0;
+  }
+  setTimeout(() => {
+    updateTestimonial();
+  }, 5000);
+}
+
